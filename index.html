@@ -208,8 +208,8 @@ footer nav,footer .fl{position:static;display:flex;gap:20px;padding:0;background
 footer a:hover{color:var(--acc)}
 
 /* reveal */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+@keyframes rvIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rvIn linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero-name em{transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -268,14 +268,14 @@ footer a:hover{color:var(--acc)}
     <div class="sec-head rv"><div><div class="label" style="margin-bottom:18px">02 · By the numbers</div><h2 class="display">Measured, not claimed.</h2></div><p>Every figure comes from my resume and project work. Drag or scroll sideways →</p></div>
   </div>
   <div class="stats" id="stats">
-    <div class="stat"><span class="mono idx">01</span><div class="n" data-to="94.5" data-dec="1" data-suf="%">0</div><div class="d">accuracy of the Random Forest crop-recommendation model</div></div>
-    <div class="stat"><span class="mono idx">02</span><div class="n" data-to="8.7" data-dec="1">0</div><div class="d">CGPA out of 10 in B.Tech Information Science &amp; Engineering</div></div>
-    <div class="stat"><span class="mono idx">03</span><div class="n" data-to="4">0</div><div class="d">end-to-end projects across web, networking, IoT and computer vision</div></div>
-    <div class="stat"><span class="mono idx">04</span><div class="n" data-to="2">0</div><div class="d">live data feeds (weather and market) integrated through APIs in FarmAide</div></div>
-    <div class="stat"><span class="mono idx">05</span><div class="n" data-to="2">0</div><div class="d">gas sensors (MQ-5 and MQ-7) streaming to a live Blynk dashboard</div></div>
-    <div class="stat"><span class="mono idx">06</span><div class="n" data-to="5">0</div><div class="d">certifications: HackerRank and NPTEL (Python, DBMS, OS, Java)</div></div>
-    <div class="stat"><span class="mono idx">07</span><div class="n" data-to="92.29" data-dec="2" data-suf="%">0</div><div class="d">in Class 10 at Army Public School, New Delhi</div></div>
-    <div class="stat"><span class="mono idx">08</span><div class="n" data-to="2025">0</div><div class="d">Deloitte Australia data analytics job simulation completed</div></div>
+    <div class="stat"><span class="mono idx">01</span><div class="n" data-to="94.5" data-dec="1" data-suf="%">94.5%</div><div class="d">accuracy of the Random Forest crop-recommendation model</div></div>
+    <div class="stat"><span class="mono idx">02</span><div class="n" data-to="8.7" data-dec="1">8.7</div><div class="d">CGPA out of 10 in B.Tech Information Science &amp; Engineering</div></div>
+    <div class="stat"><span class="mono idx">03</span><div class="n" data-to="4">4</div><div class="d">end-to-end projects across web, networking, IoT and computer vision</div></div>
+    <div class="stat"><span class="mono idx">04</span><div class="n" data-to="2">2</div><div class="d">live data feeds (weather and market) integrated through APIs in FarmAide</div></div>
+    <div class="stat"><span class="mono idx">05</span><div class="n" data-to="2">2</div><div class="d">gas sensors (MQ-5 and MQ-7) streaming to a live Blynk dashboard</div></div>
+    <div class="stat"><span class="mono idx">06</span><div class="n" data-to="5">5</div><div class="d">certifications: HackerRank and NPTEL (Python, DBMS, OS, Java)</div></div>
+    <div class="stat"><span class="mono idx">07</span><div class="n" data-to="92.29" data-dec="2" data-suf="%">92.29%</div><div class="d">in Class 10 at Army Public School, New Delhi</div></div>
+    <div class="stat"><span class="mono idx">08</span><div class="n" data-to="2025">2025</div><div class="d">Deloitte Australia data analytics job simulation completed</div></div>
   </div>
 </section>
 
@@ -366,19 +366,19 @@ const PROJECTS = [
    type:"Full-stack web app", stack:"Python · Flask · React · Scikit-learn · REST APIs",
    idea:"A “seed-to-sale” platform that helps smallholder farmers decide what to grow, using data instead of expensive on-field hardware.",
    points:["Built a full-stack web app with a Flask backend and a React front end.","Trained a Random Forest model that reaches 94.5% accuracy for crop recommendations, with no on-field hardware required.","Integrated real-time weather and market data through APIs into the platform."],
-   repo:https://github.com/nirenjan-16/farmaide-crop-recommendation, live:""},
+   repo:"https://github.com/nirenjan-16/farmaide-crop-recommendation", live:""},
   {id:"02", title:"Wi-Fi Digital Twin", sub:"Web-based Wi-Fi monitoring tool", cat:"Networking", date:"2025", tags:["Python","Flask","ARP scanning","Networking"],
    type:"Web app · Networking tool", stack:"Python · Flask · Networking",
    idea:"A live picture of a Wi-Fi network: which devices are connected, what they are, and how fast the connection is.",
-   points:["Detects connected devices through ARP scanning.","Supports device labelling so unknown devices are easy to recognise.","Reports real-time internet speed in the web dashboard."], repo:https://github.com/nirenjan-16/wifi-digital-twin, live:""},
+   points:["Detects connected devices through ARP scanning.","Supports device labelling so unknown devices are easy to recognise.","Reports real-time internet speed in the web dashboard."], repo:"https://github.com/nirenjan-16/wifi-digital-twin", live:""},
   {id:"03", title:"IoT Air Quality", sub:"Mobile air quality monitor with a live dashboard", cat:"IoT", date:"2025", tags:["Arduino","MQ-5","MQ-7","Blynk"],
    type:"IoT hardware + dashboard", stack:"Arduino · MQ-5 / MQ-7 sensors · Blynk",
    idea:"A portable pollution monitor that can be carried around, so air quality can be compared across places.",
-   points:["Built a mobile air quality monitor using MQ-5 and MQ-7 gas sensors on Arduino.","Streams real-time pollution readings to a Blynk dashboard.","Because the device moves, readings support spatial analysis of air quality."], repo:https://github.com/nirenjan-16/Air-monitoring-iot-project, live:""},
+   points:["Built a mobile air quality monitor using MQ-5 and MQ-7 gas sensors on Arduino.","Streams real-time pollution readings to a Blynk dashboard.","Because the device moves, readings support spatial analysis of air quality."], repo:"https://github.com/nirenjan-16/Air-monitoring-iot-project", live:""},
   {id:"04", title:"Gesture Recognition", sub:"Real-time hand and facial landmark interface", cat:"Computer vision", date:"2025", big:true, wide:true, tags:["Python","OpenCV","MediaPipe"],
    type:"Computer vision system", stack:"Python · OpenCV · MediaPipe",
    idea:"A gesture interface that reads hand and face landmarks from a webcam in real time.",
-   points:["Designed a real-time gesture interface using hand and facial landmark detection.","Improved accuracy with threshold tuning, priority resolution and temporal smoothing."], repo:https://github.com/nirenjan-16/Gesture-recognition-openCV, live:""}
+   points:["Designed a real-time gesture interface using hand and facial landmark detection.","Improved accuracy with threshold tuning, priority resolution and temporal smoothing."], repo:"https://github.com/nirenjan-16/Gesture-recognition-openCV", live:""}
 ];
 const SKILLS = {
   "Languages":["Python","C","C++","SQL","JavaScript"],
@@ -467,13 +467,16 @@ document.addEventListener('pointerover',e=>{cur.classList.toggle('big',!!e.targe
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 
-// count up
-const co=new IntersectionObserver(es=>es.forEach(en=>{
-  if(!en.isIntersecting)return;co.unobserve(en.target);
-  const el=en.target,to=+el.dataset.to,dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',t0=performance.now();
-  (function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(f)})(t0);
-}),{threshold:.6});
-$$('.n').forEach(n=>co.observe(n));
+// count up (final value is already in the markup; this only animates it)
+function fmt(el,v){return v.toFixed(+(el.dataset.dec||0))+(el.dataset.suf||'')}
+function countCheck(){$$('.n').forEach(el=>{
+  if(el.dataset.done)return;const r=el.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  el.dataset.done=1;const to=+el.dataset.to,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=fmt(el,to*e);if(k<1)requestAnimationFrame(f)})(t0);
+  setTimeout(()=>{el.textContent=fmt(el,to)},1800);
+})}
+addEventListener('scroll',countCheck,{passive:true});addEventListener('load',countCheck);
 
 // stats drag-scroll
 (()=>{const el=$('#stats');let d=false,x=0,l=0;
@@ -483,7 +486,6 @@ addEventListener('pointermove',e=>{if(d)el.scrollLeft=l-(e.clientX-x)})})();
 
 // fallbacks: reveal without relying on IntersectionObserver
 function revealByRect(){$$('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in')})}
-if(!('IntersectionObserver' in window)){$$('.rv').forEach(e=>e.classList.add('in'));$$('.n').forEach(el=>{el.textContent=(+el.dataset.to).toFixed(+(el.dataset.dec||0))+(el.dataset.suf||'')})}
 addEventListener('scroll',revealByRect,{passive:true});
 setTimeout(()=>{if(document.documentElement.scrollHeight<=innerHeight+10){$$('.rv').forEach(e=>e.classList.add('in'));words.forEach(w=>w.classList.add('on'))}},2500);
 
